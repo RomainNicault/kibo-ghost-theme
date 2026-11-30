@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   promote:
-    uses: RomainNicault/transit-promote/.github/workflows/promote.yml@405fe85dd5f2c8e6be433cc8fb3df3578118871b
+    uses: RomainNicault/transit-promote/.github/workflows/promote.yml@bd9662f80b63f417186cf8b57f23fd0f5da07dec
     with:
       transit_repo: RomainNicault/kibo-ghost-theme-transit
       app_client_id: ${{ vars.PROMOTE_APP_CLIENT_ID }}
