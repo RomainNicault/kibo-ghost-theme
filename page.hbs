@@ -27,6 +27,7 @@
     <div class="kb-reading kb-reading-hub">
         <p class="kb-label kb-reading-intro">Introduction</p>
         {{> "kb-reading" noPlate=true}}
+        {{#primary_author}}{{> "kb-author-card"}}{{/primary_author}}
     </div>
 </article>
 
@@ -46,6 +47,7 @@
             {{#if custom_excerpt}}<p class="kb-dek">{{custom_excerpt}}</p>{{/if}}
         </header>
         {{> "kb-reading"}}
+        {{#primary_author}}{{> "kb-author-card"}}{{/primary_author}}
         <footer class="kb-article-end">
             {{> "kb-swell"}}
             {{> "kb-chapter-next" s=slug}}
@@ -84,6 +86,7 @@
         </header>
         {{!-- Carnet sans chapitre ni date : le cartouche S1 les porte déjà --}}
         {{> "kb-reading"}}
+        {{#primary_author}}{{> "kb-author-card"}}{{/primary_author}}
         <footer class="kb-article-end">
             {{> "kb-subscribe" id="kb-email-page"}}
             {{> "kb-swell"}}

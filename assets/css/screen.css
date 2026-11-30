@@ -3,7 +3,7 @@
    surfaces de marque seulement), Lave (survol du bouton). Aucune ombre, aucun dégradé, aucun flou.
 
    1. Jetons          8. Article : en-tête, planche
-   2. Base            9. Sommaire et carnet de notes
+   2. Base            9. Sommaire
    3. Navigation     10. Contenu de l'éditeur et cartes kg-*
    4. Bandeau        11. Fin de lecture : abonnement, chapitre, suite
    5. Accueil        12. Hub : table des matières
@@ -336,22 +336,33 @@ ul, ol { padding: 0; }
 }
 
 .kb-band-cover img {
+    display: block;
     width: 100%;
     aspect-ratio: 40 / 13;
     object-fit: contain;
     background-color: var(--navy);
 }
 
+/* Bureau : le bandeau prend la hauteur du texte, le visuel s'y pose par le bas
+   et déborde jusqu'au bord de la fenêtre. Son fond est le bleu du bandeau :
+   seule la montagne se lit, sans cadre. */
 @media (min-width: 1024px) {
+    .kb-band { overflow-x: clip; }
     .kb-band-inner.has-cover {
+        --kb-bleed: calc(var(--gutter) + max(0px, (100vw - var(--wide) - 2 * var(--gutter)) / 2));
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
-        column-gap: 48px;
-        align-items: center;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        column-gap: 24px;
+        align-items: end;
         padding-top: 0;
     }
-    .kb-band-text { padding: 40px 0; }
-    .kb-band-cover { margin: 0; }
+    .kb-band-text { padding: 56px 0 48px; align-self: center; }
+    .kb-band-cover {
+        margin: 0 calc(-1 * var(--kb-bleed)) 0 0;
+        justify-self: end;
+        width: calc(100% + var(--kb-bleed));
+        max-width: 1000px;
+    }
     .kb-band-promise { max-width: none; font-size: 1.25rem; }
 }
 
@@ -722,7 +733,6 @@ ul, ol { padding: 0; }
 }
 
 .kb-reading > * { grid-column: text; }
-.kb-reading > .kb-notes { display: none; }
 
 .kb-article-head { padding-top: 32px; }
 
@@ -836,7 +846,7 @@ ul, ol { padding: 0; }
 
 .kb-reading-intro { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--navy); }
 
-/* Grilles bureau : sommaire dans la marge gauche, puis carnet de notes dans la gouttière droite */
+/* Grilles bureau : sommaire dans la marge gauche, sources en bas de page seulement */
 @media (min-width: 1024px) {
     .kb-reading {
         grid-template-columns: [toc] minmax(0, 200px) [text] minmax(0, var(--measure));
@@ -848,22 +858,7 @@ ul, ol { padding: 0; }
     .kb-article-head { padding-top: 48px; }
 }
 
-@media (min-width: 1240px) {
-    .kb-reading {
-        grid-template-columns: [toc] minmax(0, 200px) [text] minmax(0, var(--measure)) [notes] minmax(0, 220px);
-        max-width: calc(var(--wide) + 2 * var(--gutter));
-    }
-    .kb-reading > .kb-notes { display: block; grid-column: notes; grid-row: 1 / span 12; }
-
-    /* Carnet vide (ni métadonnées ni sources) : la gouttière droite disparaît, la lecture se recentre */
-    .kb-reading.kb-no-notes {
-        grid-template-columns: [toc] minmax(0, 200px) [text] minmax(0, var(--measure));
-        max-width: calc(200px + 48px + var(--measure) + 2 * var(--gutter));
-    }
-    .kb-reading.kb-no-notes > .kb-notes { display: none; }
-}
-
-/* 9. Sommaire et carnet de notes
+/* 9. Sommaire
 /* ---------------------------------------------------------- */
 
 .kb-toc { margin-top: 24px; }
@@ -945,64 +940,6 @@ ul, ol { padding: 0; }
 }
 
 
-.kb-notes-meta {
-    padding-top: 48px;
-    font-size: 0.875rem;
-}
-
-.kb-notes-meta dt { margin-top: 16px; }
-.kb-notes-meta dt:first-child { margin-top: 0; }
-.kb-notes-meta dd { margin-top: 2px; }
-.kb-notes-meta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-
-.kb-notes-sources {
-    position: sticky;
-    top: 24px;
-    max-height: calc(100vh - 48px);
-    overflow-y: auto;
-    margin-top: 40px;
-    padding-top: 12px;
-    border-top: 1px solid var(--navy);
-    font-size: 0.9375rem;
-    line-height: 1.45;
-    color: var(--navy);
-}
-
-.kb-notes-meta[hidden] + .kb-notes-sources,
-.kb-notes > .kb-notes-sources:first-child { margin-top: 48px; }
-
-.kb-notes-body ul,
-.kb-notes-body ol { list-style: none; counter-reset: note; }
-
-.kb-notes-body li {
-    counter-increment: note;
-    position: relative;
-    padding: 10px 0 10px 24px;
-    border-bottom: 1px solid var(--rule);
-}
-
-.kb-notes-body li::before {
-    content: counter(note);
-    position: absolute;
-    top: 10px;
-    left: 0;
-    font-weight: 500;
-    color: var(--navy);
-}
-
-.kb-notes-body a { color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-.kb-notes-body strong { font-weight: 500; }
-
-.kb-notes-all {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--navy);
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-}
-
 /* 10. Contenu de l'éditeur et cartes kg-*
 /* ---------------------------------------------------------- */
 
@@ -1026,8 +963,7 @@ ul, ol { padding: 0; }
 .gh-content hr + h2 { margin-top: 0; padding-top: 0; border-top: 0; }
 
 /* Sources : lien externe signalé */
-.gh-content .kb-sources a[href^="http"]:not([href*="reachingkibo.com"])::after,
-.kb-notes-body a[href^="http"]:not([href*="reachingkibo.com"])::after { content: " \2197"; text-decoration: none; display: inline-block; margin-left: 0.15em; }
+.gh-content .kb-sources a[href^="http"]:not([href*="reachingkibo.com"])::after { content: " \2197"; text-decoration: none; display: inline-block; margin-left: 0.15em; }
 
 @media (min-width: 768px) {
     .gh-content { font-size: 1.1875rem; }
@@ -1142,7 +1078,7 @@ ul, ol { padding: 0; }
 
 .gh-content .kb-sources li::marker { color: var(--navy); }
 
-/* Sources en bas de page : mêmes numéros et même format que le carnet de la marge */
+/* Sources en bas de page : liste numérotée */
 .gh-content ul.kb-sources,
 .gh-content ol.kb-sources { list-style: none; padding-left: 0; counter-reset: note; }
 .gh-content .kb-sources > li { counter-increment: note; position: relative; padding: 8px 0 8px 28px; border-bottom: 1px solid var(--rule); }
@@ -1164,7 +1100,7 @@ ul, ol { padding: 0; }
 }
 
 /* Appels de note vers « Sources » (HTML produit par publish_to_ghost) : numéro en exposant,
-   bleu nuit, même registre que le carnet de la marge ; aucun lien retour. */
+   bleu nuit, registre de note ; aucun lien retour. */
 .gh-content a[href^="#fn-"] {
     color: var(--navy);
     font-family: var(--font-body);
@@ -1206,7 +1142,7 @@ ul, ol { padding: 0; }
     .gh-content a[href^="#fn-"] sup::after { width: 44px; height: 44px; }
 }
 
-/* Sources : liste de notes, même numérotation et même registre que le carnet de la marge */
+/* Sources : liste de notes numérotée, registre de note */
 .gh-content .footnote { margin-top: 16px; font-size: 0.9375rem; line-height: 1.55; }
 .gh-content .footnote > ol { list-style: none; padding-left: 0; counter-reset: note; }
 .gh-content .footnote > ol > li {
@@ -1331,6 +1267,62 @@ ul, ol { padding: 0; }
 
 .kb-article-end { margin-top: 40px; }
 .kb-article-end > .kb-swell:first-child { margin-top: 0; }
+
+/* Carte auteur (pages Basecamp, dépêches) : avatar décoratif, nom lié, bio, contact */
+.kb-author-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 40px;
+    padding: 20px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+}
+.kb-article-end > .kb-author-card:first-child { margin-top: 0; }
+.kb-author-avatar {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius);
+    object-fit: cover;
+}
+.kb-author-card-body { min-width: 0; }
+.kb-author-card-name {
+    margin-top: 2px;
+    font-family: var(--font-title);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.kb-author-card-name a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--navy);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+.kb-author-card-name a:hover { text-decoration-thickness: 2px; }
+.kb-author-card-bio {
+    max-width: 56ch;
+    margin-top: 4px;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+}
+.kb-author-card-contact { margin-top: 8px; font-size: 0.9375rem; line-height: 1.55; }
+.kb-author-card-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--navy);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+.kb-author-card-contact a:hover { text-decoration-thickness: 2px; }
 
 .kb-comments { margin-top: 48px; }
 
@@ -1660,6 +1652,7 @@ ul, ol { padding: 0; }
 
 .kb-archive-head { padding: 48px 0 24px; border-bottom: 1px solid var(--navy); }
 .kb-archive .kb-list { margin-top: 8px; }
+.kb-author-contact { margin-top: 20px; }
 
 .kb-pagination {
     display: flex;
@@ -1789,7 +1782,7 @@ ul, ol { padding: 0; }
 /* Impression : une planche de carnet, sans interface ; adresses des sources écrites en clair */
 @page { margin: 18mm 16mm; }
 @media print {
-    .kb-nav, .kb-footer, .kb-skip, .kb-subscribe, .kb-home-subscribe, .kb-toc, .kb-notes,
+    .kb-nav, .kb-footer, .kb-skip, .kb-subscribe, .kb-home-subscribe, .kb-toc,
     .kb-chapter-pages, .kb-sequel, .kb-band-cta, .kb-band-explore, #ghost-portal-root, .gh-portal-triggerbtn-iframe { display: none !important; }
     html, body { background: #fff !important; color: var(--navy) !important; }
     body { font-size: 11pt; }

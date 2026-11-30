@@ -135,64 +135,47 @@
     });
 })();
 
-/* Sources annoncées en tête de page : lien vers la section Sources dans les métadonnées */
+/* Sources annoncées en tête de page : nombre de sources distinctes (cartouche, sans lien) ou lien vers la section Sources */
 (function () {
     var cart = document.querySelector('[data-kb-cart-sources]');
     var meta = cart ? cart.querySelector('dd') : document.querySelector('.kb-article-head .kb-meta');
     var heading = document.querySelector('.kb-content > h2[data-kb-section="kb-sources"]');
     if (!meta || !heading) return;
-    if (cart) cart.hidden = false;
     if (!heading.id) heading.id = 'sources';
-    var n = 0;
+    // Entrées de la liste Sources : liste simple, ou notes (une par affirmation) sous div.footnote
+    var items = [];
     for (var el = heading.nextElementSibling; el && !/^(H2|HR)$/.test(el.tagName); el = el.nextElementSibling) {
-        if (/^(UL|OL)$/.test(el.tagName)) n += el.children.length;
+        var list = /^(UL|OL)$/.test(el.tagName) ? el : el.querySelector(':scope > ol, :scope > ul');
+        if (list) items = items.concat([].slice.call(list.children));
+    }
+    // Une source = le contenu cité (dernier lien externe de l'entrée), sinon le texte de l'entrée
+    var keys = {};
+    items.forEach(function (li) {
+        var links = [].slice.call(li.querySelectorAll('a[href^="http"]'));
+        var ext = links.filter(function (a) { return a.hostname.replace(/^www\./, '') !== location.hostname.replace(/^www\./, ''); });
+        var a = ext.length ? ext[ext.length - 1] : links[links.length - 1];
+        var key = a ? a.hostname + a.pathname + a.search.replace(/([?&])ref=[^&]*&?/, '$1').replace(/[?&]$/, '') : li.textContent.trim().toLowerCase();
+        keys[key] = 1;
+    });
+    var n = Object.keys(keys).length;
+    if (cart) {
+        if (!n) return;
+        meta.textContent = String(n);
+        cart.hidden = false;
+        return;
     }
     var span = document.createElement('span');
     var a = document.createElement('a');
     a.href = '#' + heading.id;
-    a.textContent = cart ? (n ? n + ', en bas de page ↓' : 'En bas de page ↓') : (n ? n + (n > 1 ? ' sources' : ' source') : 'Sources') + ' en bas de page ↓';
+    a.textContent = (n ? n + (n > 1 ? ' sources' : ' source') : 'Sources') + ' en bas de page ↓';
     span.appendChild(a);
     meta.appendChild(span);
 })();
-
-/* Carnet vide (ni métadonnées ni sources) : classe posée une fois, au lieu d'un sélecteur :has() coûteux */
-function kbNotesState() {
-    document.querySelectorAll('.kb-reading').forEach(function (r) {
-        var meta = r.querySelector('.kb-notes-meta');
-        var src = r.querySelector('.kb-notes-sources');
-        r.classList.toggle('kb-no-notes', !meta && (!src || src.hidden));
-    });
-}
 
 /* Une seule occurrence d'abonnement : si le contenu porte sa carte d'inscription, le bloc du thème s'efface */
 document.querySelectorAll('.kb-article').forEach(function (a) {
     if (a.querySelector('.gh-content .kg-signup-card')) a.classList.add('has-signup-card');
 });
-
-/* Carnet de notes : la liste des sources reprise dans la gouttière droite (bureau) */
-(function () {
-    var notes = document.querySelector('[data-kb-notes]');
-    var content = document.querySelector('.kb-content');
-    if (!notes || !content) { kbNotesState(); return; }
-
-    var heading = content.querySelector(':scope > h2[data-kb-section="kb-sources"]');
-    if (!heading) return;
-    var source = null;
-    for (var el = heading.nextElementSibling; el && !/^(H2|HR)$/.test(el.tagName); el = el.nextElementSibling) {
-        if (/^(UL|OL)$/.test(el.tagName)) { source = el; break; }
-    }
-    if (!source) return;
-
-    var clone = source.cloneNode(true);
-    clone.removeAttribute('id');
-    clone.classList.remove('kb-sources');
-    clone.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
-    notes.querySelector('.kb-notes-body').appendChild(clone);
-    var all = notes.querySelector('.kb-notes-all');
-    if (heading.id) all.setAttribute('href', '#' + heading.id); else all.remove();
-    notes.hidden = false;
-})();
-kbNotesState();
 
 /* Carte d'inscription de l'éditeur : étiquette visible du champ, rythme écrit, identifiants uniques */
 (function () {

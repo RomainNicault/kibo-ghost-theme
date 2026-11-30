@@ -15,6 +15,7 @@
         </header>
         {{> "kb-reading"}}
         <footer class="kb-article-end">
+            {{#primary_author}}{{#match slug "=" "kibo-pagazi"}}{{> "kb-author-card"}}{{/match}}{{/primary_author}}
             {{> "kb-subscribe" id="kb-email-post"}}
             {{#if comments}}
                 <div class="kb-comments">{{comments}}</div>
