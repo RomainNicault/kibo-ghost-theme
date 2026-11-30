@@ -67,6 +67,12 @@
                 "width": 2000
             }
         },
-        "card_assets": true
+        "card_assets": true,
+        "custom": {
+            "contact_email": {
+                "type": "text",
+                "default": ""
+            }
+        }
     }
 }

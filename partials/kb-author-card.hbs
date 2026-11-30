@@ -1,0 +1,18 @@
+{{!--
+    Carte auteur de fin d'article : avatar, nom lié, bio, adresse de contact.
+    Contexte attendu : un auteur (appel depuis {{#primary_author}} dans post.hbs et page.hbs).
+    Avatar décoratif (alt vide) : le nom porte le lien vers la page auteur.
+--}}
+<aside class="kb-author-card" aria-label="À propos de l'auteur">
+    {{#if profile_image}}
+        <img class="kb-author-avatar" src="{{img_url profile_image size="s"}}" alt="" width="56" height="56" loading="lazy" decoding="async">
+    {{/if}}
+    <div class="kb-author-card-body">
+        <p class="kb-label">L'auteur</p>
+        <p class="kb-author-card-name"><a href="{{url}}">{{name}}</a></p>
+        {{#if bio}}<p class="kb-author-card-bio">{{bio}}</p>{{/if}}
+        {{#if @custom.contact_email}}
+        <p class="kb-author-card-contact">Une erreur, un désaccord, une source à ajouter ? Écris-moi : <a href="mailto:{{@custom.contact_email}}">{{@custom.contact_email}}</a></p>
+        {{/if}}
+    </div>
+</aside>
