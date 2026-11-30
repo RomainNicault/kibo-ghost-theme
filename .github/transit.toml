@@ -1,0 +1,12 @@
+# Gate policy of the transit promotion (RomainNicault/transit-promote).
+allowed_paths = [
+  "\\.gitignore", "LICENSE", "README\\.md", "package\\.json", "gulpfile\\.js", "[a-z0-9-]+\\.hbs",
+  "partials/(?:[a-z0-9-]+/)?[a-z0-9-]+\\.hbs", "locales/[A-Za-z-]+\\.json",
+  "assets/(?:built|css)/[a-z0-9-]+\\.(?:css|js)", "assets/js/(?:lib/)?[a-z0-9.-]+\\.js",
+]
+allowed_emails = ["hello@ghost.org"]
+
+[extra_patterns]
+"source map reference" = "sourceMapping[U]RL="
+"Ghost Admin API key" = "\\b[0-9a-f]{24}:[0-9a-f]{64}\\b"
+"Ghost session cookie" = "ghost-admin-api-sessio[n]|\\bs%3[A][\\w-]{20,}\\.[\\w%/+-]{20,}"
