@@ -72,6 +72,10 @@
             "contact_email": {
                 "type": "text",
                 "default": ""
+            },
+            "organization_same_as": {
+                "type": "text",
+                "default": ""
             }
         }
     }

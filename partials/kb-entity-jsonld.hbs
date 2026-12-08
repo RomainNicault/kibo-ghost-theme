@@ -1,0 +1,28 @@
+{{!--
+    Graphe d'entités : Romain Nicault (éditeur, sameAs LinkedIn) et l'organisation du site.
+    Additif : ne répète pas l'Article natif de {{ghost_head}} ; relié par @id.
+    sameAs de l'organisation : réglage de thème « organization_same_as » (URL unique), omis si vide.
+--}}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": "{{@site.url}}/#editor",
+            "name": "Romain Nicault",
+            "jobTitle": "Directeur éditorial",
+            "url": "{{@site.url}}/about/",
+            "sameAs": ["https://www.linkedin.com/in/rnicault"]
+        },
+        {
+            "@type": "Organization",
+            "@id": "{{@site.url}}/#organization",
+            "name": "{{@site.title}}",
+            "url": "{{@site.url}}/",
+            "founder": {"@id": "{{@site.url}}/#editor"}{{#if @custom.organization_same_as}},
+            "sameAs": ["{{@custom.organization_same_as}}"]{{/if}}
+        }
+    ]
+}
+</script>
